@@ -2,6 +2,8 @@
 
 Reusable SvelteKit kit for Cliq mini-apps. Bundles authentication hooks, layout session loading, payment & savings API handlers, webhook/redirect handlers, cart helpers, and the payment status UI component.
 
+Supports **SvelteKit 2 & 3** and **Svelte 4 & 5**.
+
 ---
 
 ## Features Included
@@ -23,25 +25,14 @@ Reusable SvelteKit kit for Cliq mini-apps. Bundles authentication hooks, layout 
 
 ## Installation (Private)
 
-> Replace `@gs` with your GitHub username/organization scope if you published under a different scope.
-
-### From GitHub Packages
-Add your GitHub registry & token to `~/.npmrc`:
-
-```ini
-@gs:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
+### From Private GitHub Repo (SSH)
+```bash
+npm install git+ssh://git@github.com/Khane1/cliq-miniapp-kit.git
 ```
 
-Then install:
-
+To pin a specific release tag (for example `v1.0.2`):
 ```bash
-npm install @gs/cliq-miniapp-kit
-```
-
-### From a Private GitHub Repo (SSH)
-```bash
-npm install git+ssh://git@github.com/YOUR_USERNAME/cliq-miniapp-kit.git
+npm install git+ssh://git@github.com/Khane1/cliq-miniapp-kit.git#v1.0.2
 ```
 
 ### From a Local Folder
@@ -49,17 +40,51 @@ npm install git+ssh://git@github.com/YOUR_USERNAME/cliq-miniapp-kit.git
 npm install ../cliq-miniapp-kit
 ```
 
----
-
-## Quick Start (Recommended)
-
-Inside your SvelteKit mini-app root, run:
-
+### From GitHub Packages *(optional)*
+Add your GitHub registry and token to `~/.npmrc`:
+```ini
+@gs:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
+```
+Then install:
 ```bash
-npx cliq-init
+npm install @gs/cliq-miniapp-kit
 ```
 
-This generates:
+---
+
+## Quick Start in a New Mini-App
+
+1. Create a new SvelteKit app:
+   ```bash
+   npx sv create my-new-miniapp
+   cd my-new-miniapp
+   ```
+
+2. Install `@gs/cliq-miniapp-kit`:
+   ```bash
+   npm install git+ssh://git@github.com/Khane1/cliq-miniapp-kit.git
+   ```
+
+3. Generate all hooks, routes, `.env.example`, and `.env`:
+   ```bash
+   npx cliq-init
+   ```
+   Existing files are skipped automatically. Pass `--force` to overwrite existing files:
+   ```bash
+   npx cliq-init --force
+   ```
+
+4. Fill in `.env` and start the dev server:
+   ```bash
+   npm run dev
+   ```
+
+---
+
+## Generated Files
+
+`npx cliq-init` creates:
 - `src/hooks.server.js`
 - `src/routes/+layout.server.js`
 - `src/routes/api/auth/+server.js`
@@ -69,9 +94,7 @@ This generates:
 - `src/routes/payment/redirect/+page.server.js`
 - `src/routes/redirect/+page.server.js`
 - `src/routes/payment/redirect/+page.svelte`
-- `.env.example` and `.env` (if `.env` does not already exist)
-
-*(Existing files are skipped automatically. Pass `npx cliq-init --force` to overwrite.)*
+- `.env.example` and `.env` (created only if `.env` does not already exist)
 
 ---
 
@@ -96,7 +119,7 @@ proxykey=
 
 ## Tailwind CSS Setup
 
-`PaymentRedirectPage.svelte` uses custom theme tokens. In your mini-app's Tailwind v4 CSS file (e.g. `src/routes/layout.css` or `src/app.css`), add `@source` so Tailwind scans the package, along with the `@theme` colors:
+`PaymentRedirectPage.svelte` uses custom theme tokens. In your mini-app's Tailwind v4 CSS file (e.g. `src/routes/layout.css` or `src/app.css`), add `@source` so Tailwind compiles classes used inside the package, along with the `@theme` colors:
 
 ```css
 @import 'tailwindcss';
@@ -128,7 +151,7 @@ const res = await fetch('/api/payment', {
     currency: 'UGX',
     phoneNumber: data.user?.phoneNumber,
     email: 'customer@example.com',
-    paymentMethod: 'mobile_money', // 'mobile_money' | 'cliq' | 'card'
+    paymentMethod: 'mobile_money',
     cartItems: [
       {
         id: 'item-1',
@@ -150,6 +173,8 @@ if (result.paymentUrl) {
   window.location.href = result.paymentUrl;
 }
 ```
+
+Valid `paymentMethod` values: `'mobile_money'`, `'cliq'`, `'card'`.
 
 ### 2. Start a Savings Goal
 
@@ -196,12 +221,38 @@ import { db, auth, storage } from '@gs/cliq-miniapp-kit/firebase';
 
 ---
 
-## Developing & Publishing Updates (Maintainers)
+## Releasing Updates (Maintainers)
 
-After editing files in `src/lib/`:
+Make sure `dist/` is NOT ignored in `.gitignore` when installing directly from GitHub.
+
+Inside `cliq-miniapp-kit`:
 
 ```bash
 npm run package
+git add .
+git commit -m "Describe your update"
+npm version patch
+git push --follow-tags
+```
+
+Verify the tarball contents if needed:
+
+```bash
 npm pack --dry-run
-npm publish
+```
+
+---
+
+## Updating Existing Mini-Apps
+
+Inside any mini-app folder:
+
+```bash
+npm install git+ssh://git@github.com/Khane1/cliq-miniapp-kit.git
+```
+
+Verify which version is installed in the mini-app:
+
+```bash
+node -p "require('./node_modules/@gs/cliq-miniapp-kit/package.json').version"
 ```

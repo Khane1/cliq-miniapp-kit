@@ -8,6 +8,7 @@
 		"!dist/**/*.test.*"
 	],
 	"scripts": {
+		"dev": "vite dev",
 		"package": "svelte-kit sync && svelte-package --types false"
 	},
 	"exports": {
@@ -64,7 +65,6 @@
 	"bin": {
 		"cliq-init": "./bin/init.js"
 	},
-	
 	"peerDependencies": {
 		"@sveltejs/kit": "^2.0.0",
 		"svelte": "^4.0.0 || ^5.0.0"

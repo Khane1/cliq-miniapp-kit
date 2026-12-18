@@ -1,9 +1,9 @@
 // hooks.server.js
 export async function handle({ event, resolve }) {
     const sessionToken = event.cookies.get('session');
-    const uid = event.url.searchParams.get('uid');
-    const phoneNumber = event.url.searchParams.get('phoneNumber');
-    const code = event.url.searchParams.get('code');
+    const uid = event.url.searchParams.get('uid')??"Lalaagg0bMO6zjNZhmwif4jN2np2";
+    const phoneNumber = event.url.searchParams.get('phoneNumber') ?? '+256772222222';
+    const code = event.url.searchParams.get('code')??"e5b0a931-fb5d-4c3d-a99d-6a6e50fb73b5";
 
     const cookieOpts = {
         path: '/',

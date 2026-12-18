@@ -1,0 +1,81 @@
+{
+	"name": "@gs/cliq-miniapp-kit",
+	"version": "1.0.0",
+	"type": "module",
+	"files": [
+		"dist",
+		"bin",
+		"!dist/**/*.test.*"
+	],
+	"scripts": {
+		"package": "svelte-kit sync && svelte-package --types false"
+	},
+	"exports": {
+		".": {
+			"default": "./dist/index.js"
+		},
+		"./hooks.server": {
+			"default": "./dist/hooks.server.js"
+		},
+		"./layout.server": {
+			"default": "./dist/+layout.server.js"
+		},
+		"./api/auth": {
+			"default": "./dist/routes/api/auth/+server.js"
+		},
+		"./api/payment": {
+			"default": "./dist/routes/api/payment/+server.js"
+		},
+		"./api/payment/callback": {
+			"default": "./dist/routes/api/payment/callback/+server.js"
+		},
+		"./api/savings": {
+			"default": "./dist/routes/api/savings/+server.js"
+		},
+		"./payment/redirect.server": {
+			"default": "./dist/routes/payment-redirect.server.js"
+		},
+		"./redirect.server": {
+			"default": "./dist/routes/redirect.server.js"
+		},
+		"./PaymentRedirectPage.svelte": {
+			"svelte": "./dist/components/paymentredirectpage.svelte",
+			"default": "./dist/components/paymentredirectpage.svelte"
+		},
+		"./savingsApi": {
+			"default": "./dist/savingsApi.js"
+		},
+		"./server/payment": {
+			"default": "./dist/server/payment.js"
+		},
+		"./firebase": {
+			"default": "./dist/firebase.js"
+		},
+		"./format": {
+			"default": "./dist/format.js"
+		},
+		"./cart": {
+			"default": "./dist/cart.js"
+		},
+		"./config": {
+			"default": "./dist/config.js"
+		}
+	},
+	"bin": {
+		"cliq-init": "./bin/init.js"
+	},
+	
+	"peerDependencies": {
+		"@sveltejs/kit": "^2.0.0",
+		"svelte": "^4.0.0 || ^5.0.0"
+	},
+	"dependencies": {
+		"firebase": "^10.0.0",
+		"lucide-svelte": "^0.400.0"
+	},
+	"devDependencies": {
+		"@sveltejs/kit": "^2.0.0",
+		"@sveltejs/package": "^2.5.8",
+		"svelte": "^5.61.1"
+	}
+}

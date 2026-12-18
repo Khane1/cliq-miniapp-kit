@@ -1,6 +1,6 @@
 {
 	"name": "@gs/cliq-miniapp-kit",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"type": "module",
 	"files": [
 		"dist",
@@ -13,7 +13,7 @@
 		"prepublishOnly": "npm run package"
 	},
 	"peerDependencies": {
-		"@sveltejs/kit": "^2.0.0 || ^3.0.0",
+		"@sveltejs/kit": "^2.0.0",
 		"svelte": "^4.0.0 || ^5.0.0"
 	},
 	"exports": {
@@ -69,10 +69,6 @@
 	},
 	"bin": {
 		"cliq-init": "./bin/init.js"
-	},
-	"peerDependencies": {
-		"@sveltejs/kit": "^2.0.0",
-		"svelte": "^4.0.0 || ^5.0.0"
 	},
 	"dependencies": {
 		"firebase": "^10.0.0",
